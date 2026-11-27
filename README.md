@@ -1,10 +1,12 @@
 # Snapshot Fence
 
-![Package logo](vendor/snapshot_fence/assets/logo.png)
+![Inca tern](vendor/snapshot_fence/assets/logo.png)
 
 Buffer changes during snapshot export and release the change feed only at a matching snapshot fence.
 
-Data systems and queues · framework · 0.1.1
+Data systems and queues · framework · 0.1.2
+
+Framework bird: Inca tern.
 
 ## Drive the workflow
 
@@ -38,10 +40,10 @@ Run `blyxc native-run main.blyx` to reproduce `expected.txt`. Run `blyxc native-
 ## Try the published project
 
 ```sh
-nest demo snapshot_fence@0.1.1
+nest demo snapshot_fence@0.1.2
 blyxc native-run snapshot_fence-demo/main.blyx
 ```
 
-Install with `nest add snapshot_fence@0.1.1` and import `vendor::snapshot_fence::snapshot_fence`.
+Install with `nest add snapshot_fence@0.1.2` and import `vendor::snapshot_fence::snapshot_fence`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)

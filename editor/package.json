@@ -2,7 +2,7 @@
   "name": "blyx-snapshot-fence",
   "displayName": "Snapshot Fence for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Buffer changes during snapshot export and release the change feed only at a matching snapshot fence.",
   "license": "MIT",
   "engines": {
