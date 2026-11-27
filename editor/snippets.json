@@ -1,0 +1,27 @@
+{
+  "snapshot_fence_start": {
+    "prefix": "snapshot_fence_start",
+    "body": "snapshot_fence_start()",
+    "description": "Snapshot Fence \u00b7 Buffer changes during snapshot export and release the change feed only at a matching snapshot fence."
+  },
+  "snapshot_fence_step": {
+    "prefix": "snapshot_fence_step",
+    "body": "snapshot_fence_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Snapshot Fence \u00b7 Buffer changes during snapshot export and release the change feed only at a matching snapshot fence."
+  },
+  "snapshot_fence_command": {
+    "prefix": "snapshot_fence_command",
+    "body": "snapshot_fence_command(${1:snapshot})",
+    "description": "Snapshot Fence \u00b7 Buffer changes during snapshot export and release the change feed only at a matching snapshot fence."
+  },
+  "snapshot_fence_replay": {
+    "prefix": "snapshot_fence_replay",
+    "body": "snapshot_fence_replay(${1:events}, ${2:values})",
+    "description": "Snapshot Fence \u00b7 Buffer changes during snapshot export and release the change feed only at a matching snapshot fence."
+  },
+  "Import snapshot_fence": {
+    "prefix": "use_snapshot_fence",
+    "body": "use vendor::snapshot_fence::snapshot_fence;",
+    "description": "Import the installed Snapshot Fence module"
+  }
+}

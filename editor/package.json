@@ -1,0 +1,28 @@
+{
+  "name": "blyx-snapshot-fence",
+  "displayName": "Snapshot Fence for Blyx",
+  "publisher": "RahulChaube",
+  "version": "0.1.1",
+  "description": "Buffer changes during snapshot export and release the change feed only at a matching snapshot fence.",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "icon": "icon.png",
+  "homepage": "https://nest.blyx-lang.space/packages/snapshot_fence.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahulchaube1/blyx-snapshot-fence.git"
+  },
+  "contributes": {
+    "snippets": [
+      {
+        "language": "blyx",
+        "path": "./snippets.json"
+      }
+    ]
+  }
+}

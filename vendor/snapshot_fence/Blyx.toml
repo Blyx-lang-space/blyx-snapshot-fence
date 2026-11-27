@@ -1,0 +1,3 @@
+[package]
+name = "snapshot_fence"
+version = "0.1.1"

@@ -1,0 +1,38 @@
+use std::cli;
+use vendor::snapshot_fence::snapshot_fence;
+
+fn main() {
+    let mut state = snapshot_fence_start();
+    state = snapshot_fence_step(state, "capture", 20.0);
+    println!(snapshot_fence_command(state));
+    state = snapshot_fence_step(state, "change", 19.0);
+    println!(snapshot_fence_command(state));
+    state = snapshot_fence_step(state, "change", 21.0);
+    println!(snapshot_fence_command(state));
+    state = snapshot_fence_step(state, "sealed", 20.0);
+    println!(snapshot_fence_command(state));
+    state = snapshot_fence_step(state, "applied", 21.0);
+    println!(snapshot_fence_command(state));
+    println!(len(snapshot_fence_step([], "bad", 0.0)));
+    println!(snapshot_fence_command(snapshot_fence_step(snapshot_fence_start(), "unrecognized", 0.0)));
+    println!(len(snapshot_fence_replay(args_new(), [1])));
+    let mut events = args_new();
+    events = args_push(events, "capture");
+    events = args_push(events, "change");
+    events = args_push(events, "change");
+    events = args_push(events, "sealed");
+    events = args_push(events, "applied");
+    println!(snapshot_fence_command(snapshot_fence_replay(events, [20, 19, 21, 20, 21])));
+    let branch_0 = snapshot_fence_step([0, 0, 0], "capture", 1.0);
+    println!(at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && snapshot_fence_command(branch_0) == "record_fence");
+    let branch_1 = snapshot_fence_step([1, 0, 0], "change", 1.0);
+    println!(at(branch_1, 0) == 1.0 && at(branch_1, 1) == 0.0 && snapshot_fence_command(branch_1) == "buffer_change");
+    let branch_2 = snapshot_fence_step([1, 0, 0], "change", 0.0);
+    println!(at(branch_2, 0) == 1.0 && at(branch_2, 1) == 0.0 && snapshot_fence_command(branch_2) == "covered_by_snapshot");
+    let branch_3 = snapshot_fence_step([1, 0, 0], "sealed", 0.0);
+    println!(at(branch_3, 0) == 2.0 && at(branch_3, 1) == 0.0 && snapshot_fence_command(branch_3) == "drain_buffer");
+    let branch_4 = snapshot_fence_step([2, 0, 0], "applied", 0.0);
+    println!(at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && snapshot_fence_command(branch_4) == "resume_tail");
+    let branch_5 = snapshot_fence_step([3, 0, 0], "applied", 1.0);
+    println!(at(branch_5, 0) == 3.0 && at(branch_5, 1) == 1.0 && snapshot_fence_command(branch_5) == "advance_offset");
+}

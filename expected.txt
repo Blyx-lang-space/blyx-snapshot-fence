@@ -1,0 +1,5 @@
+record_fence
+covered_by_snapshot
+buffer_change
+drain_buffer
+resume_tail
