@@ -1,0 +1,14 @@
+use std::cli;
+use std::text;
+use verification;
+
+fn main() {
+    let failed = snapshot_fence_verify_install();
+    if failed != 0 {
+        stderr_line("snapshot_fence: installation check failed");
+        stderr_line(int_text(failed));
+        stderr_line(snapshot_fence_check_name(failed));
+        process_exit(1);
+    }
+    println!("snapshot_fence: installation checks passed");
+}
