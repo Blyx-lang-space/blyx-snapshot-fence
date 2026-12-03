@@ -1,0 +1,13 @@
+use std::cli;
+use snapshot_fence;
+use batch;
+
+fn main() {
+    let first = snapshot_fence_replay_chunk(snapshot_fence_start(), args_push(args_push(args_new(), "capture"), "unrecognized"), [20.0, 0]);
+    let checkpoint = snapshot_fence_resume(first);
+    let tail = snapshot_fence_replay_chunk(checkpoint, args_push(args_push(args_push(args_push(args_new(), "change"), "change"), "sealed"), "applied"), [19.0, 21.0, 20.0, 21.0]);
+    println!("Accepted events before retry");
+    println!(at(first, 1));
+    println!(snapshot_fence_command(checkpoint));
+    println!(snapshot_fence_command(snapshot_fence_resume(tail)));
+}
